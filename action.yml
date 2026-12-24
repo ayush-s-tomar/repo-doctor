@@ -23,3 +23,7 @@ runs:
         GROQ_API_KEY: ${{ inputs.groq-api-key }}
         REPOS: ${{ inputs.repos }}
         DRY_RUN: ${{ inputs.dry-run }}
+
+branding:
+  icon: activity
+  color: purple
