@@ -10,7 +10,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   doctor:
@@ -25,3 +25,15 @@ jobs:
           groq-api-key: ${{ secrets.GROQ_API_KEY }}
           repos: all
           dry-run: ${{ inputs.dry_run || false }}
+      - name: Check live demos
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          python3 status.py
+          git config user.name "Ayush Singh Tomar"
+          git config user.email "202379826+ayush-s-tomar@users.noreply.github.com"
+          git add STATUS.md status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: demo status $(TZ=Asia/Kolkata date +%F)"
+          git push
