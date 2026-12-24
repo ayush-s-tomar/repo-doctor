@@ -209,7 +209,7 @@ def main():
         for page in range(1, 6):
             batch = gh(f"/user/repos?affiliation=owner&visibility=public&per_page=100&page={page}")
             repos += [r for r in batch if not r["fork"] and not r["archived"]
-                      and r["name"] != "repo-doctor"]
+                      and r["name"] not in ["repo-doctor"] + os.environ.get("SKIP_REPOS", "").split(",")]
             if len(batch) < 100:
                 break
     else:
