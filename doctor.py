@@ -35,7 +35,17 @@ def parse_deprecations(markdown):
         options = [o.strip(" `") for o in re.split(r",| or ", cells[2])]
         options = [o for o in options if re.fullmatch(r"[\w./-]+", o)]
         found.setdefault(cells[0], (date, options))
-    return found
+
+    def current(model, seen):
+        # If a suggested replacement is itself retired, follow its replacements.
+        if model not in found:
+            return [model]
+        if model in seen:
+            return []
+        return [m for option in found[model][1] for m in current(option, seen | {model})]
+
+    return {model: (date, list(dict.fromkeys(m for o in options for m in current(o, {model}))))
+            for model, (date, options) in found.items()}
 
 
 def model_pattern(model):
