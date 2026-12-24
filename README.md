@@ -1,6 +1,5 @@
 # Repo Doctor
 
-[![repo-doctor](https://github.com/ayush-s-tomar/repo-doctor/actions/workflows/doctor.yml/badge.svg)](https://github.com/ayush-s-tomar/repo-doctor/actions/workflows/doctor.yml)
 
 **Find retired Groq models in your code before your demo breaks.**
 
