@@ -1,0 +1,25 @@
+name: Repo Doctor
+description: Warns about retiring Groq models and opens a tested fix
+inputs:
+  github-token:
+    description: Token with Contents, Issues and Pull requests write access
+    required: true
+  groq-api-key:
+    description: Groq API key
+    required: true
+  repos:
+    description: Comma-separated owner/name list, or "all". Defaults to this repository.
+    default: ""
+  dry-run:
+    description: Report only
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - run: python3 "$GITHUB_ACTION_PATH/doctor.py"
+      shell: bash
+      env:
+        GH_PAT: ${{ inputs.github-token }}
+        GROQ_API_KEY: ${{ inputs.groq-api-key }}
+        REPOS: ${{ inputs.repos }}
+        DRY_RUN: ${{ inputs.dry-run }}

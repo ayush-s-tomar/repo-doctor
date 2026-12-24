@@ -1,0 +1,25 @@
+name: repo-doctor
+
+on:
+  schedule:
+    - cron: "30 16 * * *"  # 10:00 PM IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          github-token: ${{ secrets.GH_PAT }}
+          groq-api-key: ${{ secrets.GROQ_API_KEY }}
+          repos: all
+          dry-run: ${{ inputs.dry_run || false }}
