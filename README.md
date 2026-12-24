@@ -10,7 +10,7 @@ Add `GH_PAT` and `GROQ_API_KEY` as repository secrets, then add `.github/workflo
 ```yaml
 on:
   schedule:
-    - cron: "30 16 * * *"
+    - cron: "30 3 * * *"
   workflow_dispatch:
 jobs:
   doctor:
